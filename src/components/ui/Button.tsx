@@ -53,8 +53,9 @@ export const Button = ({
 
   if ('to' in props && props.to) {
     const linkProps = props as RouterLinkProps;
+    const { to, ...restLinkProps } = linkProps;
     return (
-      <Link to={linkProps.to} className={classes}>
+      <Link to={to} {...restLinkProps} className={classes}>
         {children}
       </Link>
     );

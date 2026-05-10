@@ -7,6 +7,7 @@ import { useSectionTracking } from '@/hooks/useSectionTracking';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
 import {
+  resetForm,
   submitLeadForm,
   touchAllFields,
   touchField,
@@ -43,6 +44,7 @@ export const ContactSection = ({ standalone = false }: ContactSectionProps) => {
     const result = await dispatch(submitLeadForm());
 
     if (submitLeadForm.fulfilled.match(result)) {
+      dispatch(resetForm());
       navigate('/thank-you');
     }
   };
@@ -129,7 +131,7 @@ export const ContactSection = ({ standalone = false }: ContactSectionProps) => {
                     autoComplete="off"
                   />
 
-                    <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-5 sm:grid-cols-2">
                       <label className="block">
                         <span className="mb-2 block text-sm font-medium text-text">Имя*</span>
                         <input
@@ -167,7 +169,7 @@ export const ContactSection = ({ standalone = false }: ContactSectionProps) => {
                       </label>
                     </div>
 
-                    <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-5 sm:grid-cols-2">
                       <label className="block">
                         <span className="mb-2 block text-sm font-medium text-text">Компания*</span>
                         <input
@@ -214,67 +216,67 @@ export const ContactSection = ({ standalone = false }: ContactSectionProps) => {
                       </label>
                     </div>
 
-                    <label className="block">
-                      <span className="mb-2 block text-sm font-medium text-text">Сообщение</span>
-                      <textarea
-                        className={[inputClassName('message'), 'min-h-32 resize-y'].join(' ')}
-                        name="message"
-                        placeholder="Коротко опишите задачу, продукт или текущую ситуацию"
-                        value={values.message}
-                        onChange={(event) =>
-                          dispatch(updateField({ field: 'message', value: event.target.value }))
-                        }
-                        onBlur={() => dispatch(touchField('message'))}
-                      />
-                    </label>
+                  <label className="block">
+                    <span className="mb-2 block text-sm font-medium text-text">Сообщение</span>
+                    <textarea
+                      className={[inputClassName('message'), 'min-h-32 resize-y'].join(' ')}
+                      name="message"
+                      placeholder="Коротко опишите задачу, продукт или текущую ситуацию"
+                      value={values.message}
+                      onChange={(event) =>
+                        dispatch(updateField({ field: 'message', value: event.target.value }))
+                      }
+                      onBlur={() => dispatch(touchField('message'))}
+                    />
+                  </label>
 
-                    <label className="flex items-start gap-3 rounded-lg border border-border bg-muted px-4 py-4">
-                      <input
-                        className="mt-1 h-4 w-4 accent-text"
-                        type="checkbox"
-                        name="consent"
-                        checked={values.consent}
-                        onChange={(event) =>
-                          dispatch(updateField({ field: 'consent', value: event.target.checked }))
-                        }
-                        onBlur={() => dispatch(touchField('consent'))}
-                      />
-                      <span className="text-sm leading-6 text-text">
-                        Согласен на обработку данных и получение ответа по email или в Telegram.*
-                      </span>
-                    </label>
-                    {touched.consent && errors.consent ? (
-                      <span className="block text-sm text-danger">{errors.consent}</span>
-                    ) : null}
+                  <label className="flex items-start gap-3 rounded-lg border border-border bg-muted px-4 py-4">
+                    <input
+                      className="mt-1 h-4 w-4 accent-text"
+                      type="checkbox"
+                      name="consent"
+                      checked={values.consent}
+                      onChange={(event) =>
+                        dispatch(updateField({ field: 'consent', value: event.target.checked }))
+                      }
+                      onBlur={() => dispatch(touchField('consent'))}
+                    />
+                    <span className="text-sm leading-6 text-text">
+                      Согласен на обработку данных и получение ответа по email или в Telegram.*
+                    </span>
+                  </label>
+                  {touched.consent && errors.consent ? (
+                    <span className="block text-sm text-danger">{errors.consent}</span>
+                  ) : null}
 
-                    {status === 'error' ? (
-                      <p className="rounded border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
-                        {submitError}
-                      </p>
-                    ) : null}
-
-                    <button
-                      type="submit"
-                      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded bg-accent px-5 py-3 text-sm font-semibold text-text transition-colors duration-200 ease-brand hover:bg-accentHover disabled:cursor-not-allowed disabled:opacity-60"
-                      disabled={!isValid || status === 'submitting'}
-                    >
-                      {status === 'submitting' ? (
-                        <>
-                          <LoaderCircle size={18} className="animate-spin" />
-                          Отправляем...
-                        </>
-                      ) : (
-                        <>
-                          Отправить заявку
-                          <SendHorizontal size={18} />
-                        </>
-                      )}
-                    </button>
-
-                    <p className="text-sm leading-6 text-subdued">
-                      Для production можно подключить backend/API endpoint через `VITE_FORM_API_ENDPOINT`.
-                      Временный fallback на `Formspree` сохранён, а поле `website` используется как honeypot-антиспам.
+                  {status === 'error' ? (
+                    <p className="rounded border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
+                      {submitError}
                     </p>
+                  ) : null}
+
+                  <button
+                    type="submit"
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded bg-accent px-5 py-3 text-sm font-semibold text-text transition-colors duration-200 ease-brand hover:bg-accentHover disabled:cursor-not-allowed disabled:opacity-60"
+                    disabled={!isValid || status === 'submitting'}
+                  >
+                    {status === 'submitting' ? (
+                      <>
+                        <LoaderCircle size={18} className="animate-spin" />
+                        Отправляем...
+                      </>
+                    ) : (
+                      <>
+                        Отправить заявку
+                        <SendHorizontal size={18} />
+                      </>
+                    )}
+                  </button>
+
+                  <p className="text-sm leading-6 text-subdued">
+                    Для production можно подключить backend/API endpoint через `VITE_FORM_API_ENDPOINT`.
+                    Временный fallback на `Formspree` сохранён, а поле `website` используется как honeypot-антиспам.
+                  </p>
                 </motion.form>
               </AnimatePresence>
             </div>

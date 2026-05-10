@@ -1,6 +1,0 @@
-import{c as t,j as e,C as c,B as s}from"./index-D8BtJ4ob.js";/**
- * @license lucide-react v0.510.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */const l=[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"m9 12 2 2 4-4",key:"dzmm74"}]],a=t("circle-check",l),n=()=>e.jsx("section",{className:"bg-base pt-32 sm:pt-36 lg:pt-40",children:e.jsx(c,{className:"pb-20 sm:pb-24 lg:pb-32",children:e.jsxs("div",{className:"mx-auto max-w-3xl rounded-lg border border-border bg-muted p-10 text-center",children:[e.jsx("div",{className:"mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-success",children:e.jsx(a,{size:32})}),e.jsx("h1",{className:"mt-6 font-display text-4xl font-bold text-text",children:"Спасибо, заявка принята"}),e.jsx("p",{className:"mt-4 text-base leading-7 text-subdued",children:"Мы свяжемся с вами в течение 2 часов. Если вопрос срочный, можно сразу написать в Telegram `@velox_growth`."}),e.jsxs("div",{className:"mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row",children:[e.jsx(s,{to:"/audit",children:"Перейти к аудиту"}),e.jsx(s,{to:"/",variant:"secondary",children:"Вернуться на главную"})]})]})})});export{n as ThankYouPage};
